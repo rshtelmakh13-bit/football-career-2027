@@ -5,89 +5,129 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Football Career 2027</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:24px 16px;
- background:linear-gradient(160deg,#061326,#102d50);
- color:white;font-family:Arial;text-align:center;
- min-height:100vh
+* {
+  box-sizing: border-box;
 }
-h1{color:#45b5ff;font-size:27px}
-.subtitle{color:#b8cce0}
-.panel{
- background:#142e4c;padding:20px;
- border-radius:18px;margin-top:22px
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: linear-gradient(160deg, #061326, #102d50);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
 }
-select,button{
- width:100%;padding:16px;margin-top:12px;
- border:0;border-radius:12px;font-size:16px
+
+h1 {
+  color: #45b5ff;
+  font-size: 27px;
 }
-select{background:#fff;color:#111}
-button{
- background:#087bd5;color:white;
- font-weight:bold;cursor:pointer
+
+.subtitle {
+  color: #b8cce0;
 }
-button:active{transform:scale(.98)}
-#result{margin-top:20px}
-.money{font-size:30px;color:#54e69a;font-weight:bold}
-.small{color:#b8cce0}
+
+.panel {
+  background: #142e4c;
+  padding: 20px;
+  border-radius: 18px;
+  margin-top: 22px;
+}
+
+select, button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+select {
+  background: white;
+  color: #111;
+}
+
+button {
+  background: #087bd5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 20px;
+}
+
+.money {
+  font-size: 30px;
+  color: #54e69a;
+  font-weight: bold;
+}
+
+.small {
+  color: #b8cce0;
+}
 </style>
 </head>
+
 <body>
 
 <h1>⚽ FOOTBALL CAREER 2027</h1>
 <p class="subtitle">Створи власну футбольну кар'єру!</p>
 
 <div class="panel">
-<h2>🏆 Обери клуб</h2>
+  <h2>🏆 Обери клуб</h2>
 
-<select id="club">
-<option>Real Madrid</option>
-<option>Barcelona</option>
-<option>Manchester City</option>
-<option>Arsenal</option>
-<option>Liverpool</option>
-<option>PSG</option>
-<option>Bayern Munich</option>
-<option>Newcastle United</option>
-<option>Roma</option>
-</select>
+  <select id="club">
+    <option>Real Madrid</option>
+    <option>Barcelona</option>
+    <option>Manchester City</option>
+    <option>Arsenal</option>
+    <option>Liverpool</option>
+    <option>PSG</option>
+    <option>Bayern Munich</option>
+    <option>Newcastle United</option>
+    <option>Roma</option>
+  </select>
 
-<button onclick="startCareer()">ПОЧАТИ КАР'ЄРУ</button>
+  <button onclick="startCareer()">
+    ПОЧАТИ КАР'ЄРУ
+  </button>
 </div>
 
 <div id="result"></div>
 
 <script>
-function startCareer(){
+function startCareer() {
+  const club = document.getElementById("club").value;
 
-const club=document.getElementById("club").value;
+  const budgets = {
+    "Real Madrid": 260,
+    "Barcelona": 250,
+    "Manchester City": 220,
+    "Arsenal": 180,
+    "Liverpool": 170,
+    "PSG": 200,
+    "Bayern Munich": 150,
+    "Newcastle United": 140,
+    "Roma": 55
+  };
 
-const budgets={
-"Real Madrid":260,
-"Barcelona":250,
-"Manchester City":220,
-"Arsenal":180,
-"Liverpool":170,
-"PSG":200,
-"Bayern Munich":150,
-"Newcastle United":140,
-"Roma":55
-};
+  const budget = budgets[club];
 
-const budget=budgets[club] || 30;
-
-document.getElementById("result").innerHTML=`
-<div class="panel">
-<h2>🏆 ${club}</h2>
-<p>Твоя кар'єра розпочалася!</p>
-<p class="small">Трансферний бюджет</p>
-<div class="money">€${budget} млн</div>
-<p>Сезон 2026/27</p>
-</div>
-`;
-
+  document.getElementById("result").innerHTML = `
+    <div class="panel">
+      <h2>🏆 ${club}</h2>
+      <p>Твоя кар'єра розпочалася!</p>
+      <p class="small">Трансферний бюджет</p>
+      <div class="money">€${budget} млн</div>
+      <p>Сезон 2026/27</p>
+    </div>
+  `;
 }
 </script>
 
